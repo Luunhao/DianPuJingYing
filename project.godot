@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[application]
+
+config/name="汉堡店模拟经营"
+run/main_scene="res://scenes/main.tscn"

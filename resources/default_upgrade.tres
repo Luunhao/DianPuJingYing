@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/upgrade_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgrade_name = "加速烤台"
+cost = 10
+reward_bonus = 2
+description = "每成功出餐额外 +2 金钱"

@@ -1,0 +1,7 @@
+extends Resource
+class_name OrderDefinition
+
+@export var customer_name: String = "顾客"
+@export var burger_name: String = "基础汉堡"
+@export var reward: int = 8
+@export var prepared: bool = false
