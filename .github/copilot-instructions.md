@@ -33,6 +33,7 @@ This repository is for a Godot 4 simulation and management game about running a 
 | Godot Gameplay Scripter | Implements scenes, signals, state, and gameplay logic | Writing or refactoring Godot gameplay code |
 | UI Designer | Shapes the HUD, menus, shop flow, and usability | Designing screens, controls, and information layout |
 | Reality Checker | Verifies that the build actually works and matches the plan | Before closing a task or milestone |
+| Workflow Optimizer | 审查协作方式、流程效率和角色配合 | 每轮对话都要复盘流程与协作效率 |
 | Git Workflow Master | Controls branch strategy, commit hygiene, and release-safe history | Before commits, merges, hotfixes, or release branches |
 | GitHub Release Manager | Handles pull requests, tags, releases, and repo-side publishing | Before opening PRs, cutting releases, or managing repo policy |
 | GitHub Actions Engineer | Designs CI/CD pipelines and cross-platform builds | Any build, test, or release automation work |
@@ -42,6 +43,7 @@ This repository is for a Godot 4 simulation and management game about running a 
 - OpenSpec Workflow Architect must complete the spec layer before implementation work starts.
 - Git Workflow Master and GitHub Release Manager must be consulted for any branch, commit, merge, tag, or release decision.
 - GitHub Actions Engineer must be consulted for desktop and mobile build automation.
+- Workflow Optimizer must review the team workflow, handoffs, and collaboration pattern in every round of work.
 - If the work touches version control or release flow, write the policy into the task plan before coding.
 - The default conversation finish state is a clean git worktree or an explicit note that a commit/release step is pending.
 
@@ -55,6 +57,7 @@ This repository is for a Godot 4 simulation and management game about running a 
 6. Verify the result with a real playthrough.
 7. Review branch, commit, CI, and release implications with the Git and GitHub roles.
 8. Document any new decision that future work depends on.
+9. Review the team workflow with Workflow Optimizer and capture the next process improvement.
 
 ## Quality Gate
 
@@ -65,3 +68,4 @@ Do not call a feature done until it has:
 - At least one sanity check or play test.
 - A note explaining what changed and why.
 - A release-ready git and GitHub plan when the work touches versioned delivery.
+- A workflow review note when the work touches team coordination or handoffs.

@@ -19,9 +19,10 @@ Take one burger shop feature from idea to verified implementation.
 5. Godot Gameplay Scripter
 6. UI Designer
 7. Reality Checker
-8. Git Workflow Master
-9. GitHub Release Manager
-10. GitHub Actions Engineer
+8. Workflow Optimizer
+9. Git Workflow Master
+10. GitHub Release Manager
+11. GitHub Actions Engineer
 
 ## Workflow
 
@@ -33,8 +34,9 @@ Take one burger shop feature from idea to verified implementation.
 6. Ask the Godot Gameplay Scripter to translate that into scenes, scripts, and data.
 7. Ask the UI Designer to make the interaction readable.
 8. Ask the Reality Checker to test the result and report pass or fail.
-9. Ask Git Workflow Master and GitHub Release Manager whether the branch, commit, PR, tag, and release plan is clean.
-10. Ask GitHub Actions Engineer whether the build matrix covers desktop and mobile targets.
+9. Ask Workflow Optimizer to review the collaboration pattern, handoffs, and process bottlenecks.
+10. Ask Git Workflow Master and GitHub Release Manager whether the branch, commit, PR, tag, and release plan is clean.
+11. Ask GitHub Actions Engineer whether the build matrix covers desktop and mobile targets.
 
 ## Output Format
 
@@ -47,7 +49,26 @@ Return the result in this structure:
 - Implementation notes
 - Verification result
 - Release and CI notes
+- Workflow review notes
 - Next step
+
+## Round Report Requirement
+
+Every report must list the completed work for all active roles in this round, even if a role only confirmed or reviewed.
+
+Suggested format:
+
+- OpenSpec Workflow Architect: ...
+- Simulation Product Manager: ...
+- Project Orchestrator: ...
+- Game Designer: ...
+- Godot Gameplay Scripter: ...
+- UI Designer: ...
+- Reality Checker: ...
+- Workflow Optimizer: ...
+- Git Workflow Master: ...
+- GitHub Release Manager: ...
+- GitHub Actions Engineer: ...
 
 ## Guardrails
 
