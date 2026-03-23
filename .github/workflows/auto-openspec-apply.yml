@@ -1,0 +1,68 @@
+name: Auto OpenSpec Apply
+
+on:
+  push:
+    paths:
+      - 'openspec/changes/**'
+  schedule:
+    - cron: '0 3 * * *' # daily at 03:00 UTC
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install OpenSpec CLI (best-effort)
+        run: |
+          python -m pip install --upgrade pip || true
+          python -m pip install openspec-cli || python -m pip install openspec || true
+      - name: Make scripts executable
+        run: chmod +x scripts/openspec_apply_and_commit.sh
+      - name: Run OpenSpec apply and create PR (if changes)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          ./scripts/openspec_apply_and_commit.sh
+      - name: Upload PR info
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-info
+          path: openspec/pr_info.json
+
+      - name: Optional auto-merge PR
+        if: ${{ secrets.AUTO_MERGE == 'true' && secrets.MERGE_PAT != '' }}
+        env:
+          MERGE_PAT: ${{ secrets.MERGE_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -e
+          if [ ! -f openspec/pr_info.json ]; then
+            echo "pr_info.json not found, nothing to merge"
+            exit 0
+          fi
+          python - <<'PY'
+import json,sys,os,requests
+fn='openspec/pr_info.json'
+data=json.load(open(fn))
+pr_number=data.get('number')
+if not pr_number:
+    print('PR number not found in pr_info.json:', data)
+    sys.exit(0)
+owner_repo=os.environ['GITHUB_REPOSITORY']
+token=os.environ['MERGE_PAT']
+url=f'https://api.github.com/repos/{owner_repo}/pulls/{pr_number}/merge'
+resp=requests.put(url, headers={'Authorization':f'token {token}','Accept':'application/vnd.github.v3+json'})
+print('merge status', resp.status_code, resp.text)
+if resp.status_code==200:
+    print('PR merged')
+else:
+    print('PR not merged; response above')
+PY

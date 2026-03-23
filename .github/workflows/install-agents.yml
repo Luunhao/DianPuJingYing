@@ -1,0 +1,23 @@
+name: Install Agents on Runner
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/agents/**'
+      - 'scripts/install_agents_auto.sh'
+  workflow_dispatch: {}
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    # Only run on self-hosted runners or when INSTALL_AGENTS secret is explicitly set to 'true'
+    if: contains(join(github.runner.labels, ','), 'self-hosted') || (secrets.INSTALL_AGENTS == 'true')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make installer executable
+        run: chmod +x scripts/install_agents_auto.sh || true
+      - name: Run install_agents_auto.sh
+        run: |
+          ./scripts/install_agents_auto.sh

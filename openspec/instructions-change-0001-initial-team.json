@@ -1,0 +1,133 @@
+{
+  "changeName": "change-0001-initial-team",
+  "changeDir": "D:\\safe\\DianPuJingYing\\openspec\\changes\\change-0001-initial-team",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": "D:\\safe\\DianPuJingYing\\openspec\\changes\\change-0001-initial-team\\proposal.md",
+    "tasks": "D:\\safe\\DianPuJingYing\\openspec\\changes\\change-0001-initial-team\\tasks.md"
+  },
+  "progress": {
+    "total": 23,
+    "complete": 12,
+    "remaining": 11
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "产品经理：撰写 MVP PRD（包含关键玩法、里程碑、验收标准）。",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "游戏设计师：输出核心玩法文档（点餐、烹饪、顾客满意度、升级系统）。",
+      "done": false
+    },
+    {
+      "id": "3",
+      "description": "Godot 开发者：搭建 Godot 项目基本场景、实现点餐与计时基础原型。",
+      "done": false
+    },
+    {
+      "id": "4",
+      "description": "2D 美术：提供主角色、顾客与食材的占位图（低保真）与精灵表。",
+      "done": false
+    },
+    {
+      "id": "5",
+      "description": "UI 设计师：完成点餐界面与 HUD 的 Figma 原型。",
+      "done": false
+    },
+    {
+      "id": "6",
+      "description": "音频工程师：提供 BGM（1 首循环）与关键 SFX（下单、完成、失败）。",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "Godot 着色器专家：实现 2 个视觉效果样例（如食物溅汁、光晕）。",
+      "done": false
+    },
+    {
+      "id": "8",
+      "description": "Git 工作流专家：提交 `CONTRIBUTING.md` 草案与 PR 模板。",
+      "done": false
+    },
+    {
+      "id": "9",
+      "description": "Copilot 专家：提供 Copilot prompts 与代码审查模板（用于日常开发）。",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "OpenSpec 专家：验证 openspec change 可被 `openspec instructions` 识别并提供 CI 建议。",
+      "done": false
+    },
+    {
+      "id": "11",
+      "description": "QA：设计核心流程的回归测试清单并准备验收用例。",
+      "done": false
+    },
+    {
+      "id": "12",
+      "description": "构建工程师（可选）：配置 GitHub Actions 导出示例。",
+      "done": false
+    },
+    {
+      "id": "13",
+      "description": "游戏设计师：已提交 `artifacts/DESIGN.md`。",
+      "done": true
+    },
+    {
+      "id": "14",
+      "description": "Godot 开发者：已添加 `game_project/` 骨架（scripts 与场景占位说明）。",
+      "done": true
+    },
+    {
+      "id": "15",
+      "description": "2D 美术：已提交 `artifacts/ART_GUIDELINES.md` 与 `artifacts/UI_MOCKUPS.md`（占位说明）。",
+      "done": true
+    },
+    {
+      "id": "16",
+      "description": "UI 设计师：UI mockups 占位已提交（后续可替换为 Figma 链接）。",
+      "done": true
+    },
+    {
+      "id": "17",
+      "description": "音频工程师：已提交 `artifacts/AUDIO_GUIDELINES.md`（占位与规范）。",
+      "done": true
+    },
+    {
+      "id": "18",
+      "description": "Godot 着色器专家：已添加 `shaders/ui_button.shader` 与 `shaders/steam.shader` 示例。",
+      "done": true
+    },
+    {
+      "id": "19",
+      "description": "Git 工作流专家：已添加 `CONTRIBUTING.md` 与 `.github/PULL_REQUEST_TEMPLATE.md`。",
+      "done": true
+    },
+    {
+      "id": "20",
+      "description": "Copilot 专家：已添加 `tools/copilot/prompts.md`。",
+      "done": true
+    },
+    {
+      "id": "21",
+      "description": "OpenSpec 专家：已添加 `artifacts/OPENSPEC_VERIFY.md`，并运行 `openspec` 指令以保存 instructions JSON。",
+      "done": true
+    },
+    {
+      "id": "22",
+      "description": "QA：已添加 `tests/qa_regression.md` 与 `artifacts/QA_CHECKLIST.md`。",
+      "done": true
+    },
+    {
+      "id": "23",
+      "description": "构建工程师（可选）：已添加示例 workflow `.github/workflows/export-godot.yml`。",
+      "done": true
+    }
+  ],
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification."
+}

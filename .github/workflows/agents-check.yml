@@ -1,0 +1,28 @@
+name: Agents Check
+
+on:
+  push:
+    paths:
+      - 'openspec/agents/**'
+      - '.github/agents/**'
+
+jobs:
+  list-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List openspec agents
+        run: |
+          echo "=== openspec/agents ==="
+          ls -al openspec/agents || true
+      - name: List .github agents
+        run: |
+          echo "=== .github/agents ==="
+          ls -al .github/agents || true
+      - name: Upload agents as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-folders
+          path: |
+            openspec/agents
+            .github/agents
