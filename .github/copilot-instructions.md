@@ -5,7 +5,7 @@ applyTo: "**"
 
 # Burger Shop Simulator Project
 
-This repository is for a Godot 4 simulation and management game about running a burger shop.
+This repository is for a Godot 4.6 simulation and management game about running a burger shop.
 
 ## Language Rules
 

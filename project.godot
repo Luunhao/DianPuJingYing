@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
+; Engine configuration file.
+; It is best edited using the Godot editor.
+config_version=5
 
 [application]
 
 config/name="汉堡店模拟经营"
+config/features=PackedStringArray("4.6")
 run/main_scene="res://scenes/main.tscn"

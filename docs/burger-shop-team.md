@@ -20,7 +20,7 @@ This is the minimum team I recommend for your first Godot version.
 
 ## Why These Five
 
-For a burger shop simulator, this team covers the full MVP path:
+For a burger shop simulator on Godot 4.6, this team covers the full MVP path:
 
 - decide what the player does,
 - turn that into tasks,
