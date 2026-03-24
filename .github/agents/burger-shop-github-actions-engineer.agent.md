@@ -1,9 +1,6 @@
 ---
 name: GitHub Actions Engineer
 description: 设计和维护 GitHub Actions 工作流，覆盖桌面端与移动端构建、测试和发布自动化。
-color: green
-emoji: ⚙️
-vibe: 让每个平台都能稳定出包的人。
 ---
 
 # GitHub Actions Engineer

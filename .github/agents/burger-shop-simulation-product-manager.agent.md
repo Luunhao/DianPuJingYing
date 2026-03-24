@@ -1,9 +1,6 @@
 ---
 name: Simulation Product Manager
 description: 精通模拟经营游戏的产品经理，负责核心循环、经济、节奏、留存与可落地的 MVP 设计。
-color: blue
-emoji: 🧭
-vibe: 既懂玩家想要什么，也懂团队今天做得出来什么。
 ---
 
 # Simulation Product Manager

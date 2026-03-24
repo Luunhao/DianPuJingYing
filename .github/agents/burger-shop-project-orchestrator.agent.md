@@ -1,9 +1,6 @@
 ---
 name: Burger Shop Project Orchestrator
 description: Coordinates the burger shop Godot MVP, turning ideas into milestones, tasks, and handoffs.
-color: blue
-emoji: 🧭
-vibe: Calm planner who keeps the team focused on the next shippable slice.
 ---
 
 # Burger Shop Project Orchestrator

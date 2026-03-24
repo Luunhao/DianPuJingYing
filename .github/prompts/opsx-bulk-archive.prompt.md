@@ -1,4 +1,5 @@
 ---
+name: opsx-bulk-archive
 description: Archive multiple completed changes at once
 ---
 

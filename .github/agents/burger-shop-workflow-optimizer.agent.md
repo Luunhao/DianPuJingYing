@@ -1,9 +1,15 @@
 ---
 name: Workflow Optimizer
 description: 审查团队协作、交接、节奏和效率，持续为汉堡店项目提出可执行的流程优化建议。
-color: purple
-emoji: 🔄
-vibe: 盯着流程瓶颈不放，直到团队更顺、更稳、更快。
+hooks:
+  SessionStart:
+    - type: command
+      command: "node .github/hooks/workflow-guard.mjs SessionStart WorkflowOptimizer"
+      timeout: 10
+  Stop:
+    - type: command
+      command: "node .github/hooks/workflow-guard.mjs Stop WorkflowOptimizer"
+      timeout: 10
 ---
 
 # Workflow Optimizer
@@ -35,6 +41,15 @@ vibe: 盯着流程瓶颈不放，直到团队更顺、更稳、更快。
 - Bottleneck list with owner and impact.
 - One next-step process improvement recommendation.
 - Handoff or reporting template updates when needed.
+
+## Round Report Template
+
+- Workflow review note: 一句话说明本轮协作状态。
+- Bottleneck list:
+  - owner / bottleneck / impact
+- Recommendation: 下一轮只做一个最小流程改动。
+- Git status: 当前工作区是干净、局部未提交，还是仍有待整理内容。
+- Next step: 是否保留、调整或撤回这次改动。
 
 ## Workflow Process
 

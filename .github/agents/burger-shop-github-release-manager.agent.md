@@ -1,9 +1,6 @@
 ---
 name: GitHub Release Manager
 description: 管理 Pull Request、标签、发布说明、仓库设置和版本发布流程，确保交付节奏清晰可追踪。
-color: black
-emoji: 🏷️
-vibe: 把仓库当产品发布面板来经营的人。
 ---
 
 # GitHub Release Manager

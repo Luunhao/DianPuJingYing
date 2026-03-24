@@ -1,10 +1,13 @@
 ---
+name: burger-shop-dev-flow
 description: Run the fixed development flow for the Godot burger shop simulator team
 ---
 
 # Burger Shop Development Flow
 
-Use this prompt when you want the team to work through a feature in a fixed order.
+Use this prompt as the canonical default workflow for any substantive burger shop task.
+
+When a new burger shop task starts, apply this flow immediately unless the user explicitly asks for a narrower response.
 
 ## Goal
 
@@ -35,7 +38,7 @@ Take one burger shop feature from idea to verified implementation.
 7. Ask the UI Designer to make the interaction readable.
 8. Ask the Reality Checker to test the result and report pass or fail.
 9. Ask Workflow Optimizer to review the collaboration pattern, handoffs, and process bottlenecks.
-10. Ask Git Workflow Master and GitHub Release Manager whether the branch, commit, PR, tag, and release plan is clean.
+10. Ask Git Workflow Master and GitHub Release Manager whether the branch, commit, PR, tag, and release plan is clean, including whether commit messages follow conventional commits.
 11. Ask GitHub Actions Engineer whether the build matrix covers desktop and mobile targets.
 
 ## Output Format
@@ -55,6 +58,7 @@ Return the result in this structure:
 ## Round Report Requirement
 
 Every report must list the completed work for all active roles in this round, even if a role only confirmed or reviewed.
+If a role had no new action, report that it was checked and remained aligned.
 
 Suggested format:
 
@@ -69,6 +73,8 @@ Suggested format:
 - Git Workflow Master: ...
 - GitHub Release Manager: ...
 - GitHub Actions Engineer: ...
+- Git status: ...
+- Commit convention check: ...
 
 ## Guardrails
 
@@ -77,3 +83,4 @@ Suggested format:
 - Prefer one clean playable slice over many unfinished ideas.
 - If the goal is unclear, stop and clarify before building.
 - Write the result in Chinese by default.
+- Never skip Workflow Optimizer or the commit convention check in a substantive round.

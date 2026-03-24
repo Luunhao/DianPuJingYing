@@ -1,9 +1,6 @@
 ---
 name: OpenSpec Workflow Architect
 description: 先把需求落成 OpenSpec 规格文档，再允许实现；负责 proposal、design、tasks 和规格一致性。
-color: orange
-emoji: 🗺️
-vibe: 先把路画清楚，再让团队开工的人。
 ---
 
 # OpenSpec Workflow Architect

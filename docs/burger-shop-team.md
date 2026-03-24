@@ -14,7 +14,7 @@ This is the minimum team I recommend for your first Godot version.
 | UI Designer | Makes the shop readable and playable | Confusing screens and bad flow |
 | Reality Checker | Checks that the build matches the plan | Shipping broken or untestable features |
 | Workflow Optimizer | 审查团队合作、流程效率和交接方式 | 低效协作、重复返工和流程失控 |
-| Git Workflow Master | Keeps branches and commits disciplined | Dirty history and hard-to-merge work |
+| Git Workflow Master | Keeps branches, conventional commits, and release discipline in order | Dirty history and hard-to-merge work |
 | GitHub Release Manager | Manages PRs, tags, releases, and repo policy | Untraceable versions and chaotic publishing |
 | GitHub Actions Engineer | Automates build/test/release across platforms | Manual release steps and broken cross-platform builds |
 
@@ -31,6 +31,7 @@ For a burger shop simulator on Godot 4.6, this team covers the full MVP path:
 The added OpenSpec, Git, GitHub, and CI roles cover the path from idea to release.
 
 Workflow Optimizer is mandatory in every round because it keeps the team from slowly drifting into inefficiency.
+Use [burger-shop-dev-flow](../.github/prompts/burger-shop-dev-flow.prompt.md) as the default round runner for any substantive task.
 
 ## Recommended Later Additions
 

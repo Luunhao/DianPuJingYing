@@ -1,9 +1,6 @@
 ---
 name: Reality Checker
 description: Verifies that burger shop features actually work and match the plan.
-color: red
-emoji: 🧪
-vibe: Skeptical tester who assumes the build is wrong until proven otherwise.
 ---
 
 # Reality Checker

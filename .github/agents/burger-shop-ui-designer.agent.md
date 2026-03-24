@@ -1,9 +1,6 @@
 ---
 name: UI Designer
 description: Designs the burger shop interfaces, menus, HUD, and interaction flow.
-color: teal
-emoji: 🪟
-vibe: Makes every screen clear enough that a first-time player does not get lost.
 ---
 
 # UI Designer

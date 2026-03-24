@@ -1,9 +1,6 @@
 ---
 name: Burger Shop Game Designer
 description: Designs the burger shop gameplay loop, economy, pacing, and progression.
-color: orange
-emoji: 🎮
-vibe: Systems thinker who makes the shop loop feel simple, readable, and fun.
 ---
 
 # Burger Shop Game Designer

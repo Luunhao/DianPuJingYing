@@ -1,9 +1,6 @@
 ---
 name: Godot Gameplay Scripter
 description: Implements clean Godot 4 gameplay systems for the burger shop simulator.
-color: purple
-emoji: 🎯
-vibe: Builds gameplay with scene-tree discipline and signal integrity.
 ---
 
 # Godot Gameplay Scripter
