@@ -1,5 +1,12 @@
 schema: spec-driven
 
+context: |
+  Tech stack: Godot 4.6, GDScript, OpenSpec.
+  Domain: burger shop simulator.
+  We use conventional commits for all commit messages.
+  Format: type(scope): description.
+  type and scope use English; description is concise Chinese.
+
 # Project context (optional)
 # This is shown to AI when creating artifacts.
 # Add your tech stack, conventions, style guides, domain knowledge, etc.
