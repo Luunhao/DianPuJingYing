@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1")
 upgrade_name = "加速烤台"
-cost = 10
+cost = 9
 reward_bonus = 2
+satisfaction_gain_bonus = 0
+timeout_satisfaction_loss_reduction = 0
+patience_bonus_seconds = 0.0
 description = "每成功出餐额外 +2 金钱"

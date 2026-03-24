@@ -35,6 +35,10 @@ text = "汉堡店模拟经营"
 layout_mode = 2
 text = "金钱：0"
 
+[node name="SatisfactionLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "顾客满意度：70/100"
+
 [node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "状态：准备开始营业"
@@ -65,6 +69,18 @@ text = "制作汉堡"
 layout_mode = 2
 text = "出餐结算"
 
-[node name="UpgradeButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonRow"]
+[node name="UpgradeButtonRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "购买升级"
+theme_override_constants/separation = 8
+
+[node name="RewardUpgradeButton" type="Button" parent="MarginContainer/VBoxContainer/UpgradeButtonRow"]
+layout_mode = 2
+text = "加速烤台"
+
+[node name="ServiceUpgradeButton" type="Button" parent="MarginContainer/VBoxContainer/UpgradeButtonRow"]
+layout_mode = 2
+text = "顾客安抚台"
+
+[node name="PatienceUpgradeButton" type="Button" parent="MarginContainer/VBoxContainer/UpgradeButtonRow"]
+layout_mode = 2
+text = "备餐训练"

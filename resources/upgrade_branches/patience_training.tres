@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/upgrade_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgrade_name = "备餐训练"
+cost = 13
+reward_bonus = 0
+satisfaction_gain_bonus = 0
+timeout_satisfaction_loss_reduction = 0
+patience_bonus_seconds = 3.0
+description = "新订单初始耐心 +3 秒"

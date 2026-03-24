@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+customer_name = "示例顾客"
+burger_name = "双层汉堡"
+reward = 10
+priority_label = "优先"
+priority_bonus = 2
+patience_seconds = 8.0
+prepared = false

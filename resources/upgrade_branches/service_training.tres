@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/upgrade_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+upgrade_name = "顾客安抚台"
+cost = 11
+reward_bonus = 0
+satisfaction_gain_bonus = 4
+timeout_satisfaction_loss_reduction = 4
+patience_bonus_seconds = 0.0
+description = "出餐后满意度 +4，超时损失 -4"
