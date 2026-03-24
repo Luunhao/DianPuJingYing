@@ -15,6 +15,9 @@ This repository uses a burger shop simulator workflow in Godot 4.6.
 - Do not skip the fixed role order unless the user explicitly requests a different flow.
 - Workspace hooks under [.github/hooks](.github/hooks) enforce session-start context and stop-time report checks; keep them aligned with this flow.
 - Every round must include a Workflow Optimizer review, Git status, and a commit convention check.
+- Every round report must show concrete work from each listed role, not placeholder acknowledgements.
+- Every substantive round must begin by checking whether the git worktree is clean; if it is dirty, prioritize cleaning or committing the pending work before new implementation.
+- Every substantive round must end by re-checking git status and deciding whether push or release work is needed before closing the round.
 - The workflow is explicit and repeatable, not an automatic background process.
 
 ## Workflow Rules

@@ -191,7 +191,7 @@ function extractRelevantTranscriptText(rawText) {
   return valueToText(entries[entries.length - 1]) || rawText;
 }
 
-const defaultSessionContext = '汉堡店仓库默认流程：substantive 任务请优先使用 burger-shop-dev-flow.prompt.md；每轮结束必须包含 Workflow Optimizer 和 Commit convention check；hooks 负责在会话开始注入上下文，并在停止时检查报告完整性。';
+const defaultSessionContext = '汉堡店仓库默认流程：substantive 任务请优先使用 burger-shop-dev-flow.prompt.md；每轮开始先检查 git worktree 是否干净，若脏则优先清理/提交；每轮结束再次检查 git status，并判断是否需要 push 或 release；每轮结束必须包含 Workflow Optimizer 和 Commit convention check；hooks 负责在会话开始注入上下文，并在停止时检查报告完整性。';
 const workflowOptimizerSessionContext = 'Workflow Optimizer 专用上下文：优先审查角色协作、交接、节奏和效率；给出一个最小可执行的流程改进；最终输出必须包含以下固定模板：Workflow review note、Bottleneck list、Recommendation、Next step。';
 
 const requiredReportTokens = [
@@ -206,7 +206,10 @@ const requiredReportTokens = [
   'Git Workflow Master:',
   'GitHub Release Manager:',
   'GitHub Actions Engineer:',
-  'Git status:',
+  'Git status (start):',
+  'Git status (end):',
+  'Push check:',
+  'Release check:',
   'Commit convention check:',
 ];
 

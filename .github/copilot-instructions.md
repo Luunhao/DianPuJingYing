@@ -36,6 +36,9 @@ This repository is for a Godot 4.6 simulation and management game about running 
 - Treat the fixed flow as mandatory unless the user explicitly asks to skip it or is only asking a trivial factual question.
 - Workspace hooks under [.github/hooks](hooks) provide runtime enforcement for the default flow; keep their behavior aligned with the round report requirements.
 - Every round must end with a report that lists all active roles, Git status, Workflow Optimizer, and the commit convention check.
+- Every listed role must contribute a concrete action, artifact, or validation result in the round report; do not reduce roles to generic acknowledgements.
+- Every substantive round must begin with a clean-worktree check; if the tree is dirty, address that before new implementation work.
+- Every substantive round must end with a second worktree check, plus a push/release decision so the workflow stays executable across rounds.
 - This is a declarative orchestration rule, not a background auto-runner; the assistant must apply it automatically when handling repository work.
 
 ## Workflow Pointer

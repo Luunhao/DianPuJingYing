@@ -9,6 +9,14 @@ Use this prompt as the canonical default workflow for any substantive burger sho
 
 When a new burger shop task starts, apply this flow immediately unless the user explicitly asks for a narrower response.
 
+## Git Gate
+
+1. Before substantive work starts, check whether the git worktree is clean.
+2. If the worktree is dirty, prioritize cleaning, staging, or committing the pending changes before doing new implementation work.
+3. At the end of the round, confirm the worktree state again and report whether it is clean or what remains to be handled.
+4. Check whether a push is needed after the round and whether a release should be considered for the current state.
+5. If a release is warranted, handle the GitHub release workflow in the same round instead of deferring it silently.
+
 ## Goal
 
 Take one burger shop feature from idea to verified implementation.
@@ -38,8 +46,9 @@ Take one burger shop feature from idea to verified implementation.
 7. Ask the UI Designer to make the interaction readable.
 8. Ask the Reality Checker to test the result and report pass or fail.
 9. Ask Workflow Optimizer to review the collaboration pattern, handoffs, and process bottlenecks.
-10. Ask Git Workflow Master and GitHub Release Manager whether the branch, commit, PR, tag, and release plan is clean, including whether commit messages follow conventional commits.
+10. Ask Git Workflow Master and GitHub Release Manager whether the branch, commit, push, PR, tag, and release plan is clean, including whether commit messages follow conventional commits.
 11. Ask GitHub Actions Engineer whether the build matrix covers desktop and mobile targets.
+12. If the release manager says a release is needed, perform the release workflow before closing the round.
 
 ## Output Format
 
@@ -53,12 +62,17 @@ Return the result in this structure:
 - Verification result
 - Release and CI notes
 - Workflow review notes
+- Git status (start)
+- Git status (end)
+- Push check
+- Release check
 - Next step
 
 ## Round Report Requirement
 
 Every report must list the completed work for all active roles in this round, even if a role only confirmed or reviewed.
 If a role had no new action, report that it was checked and remained aligned.
+Every round report must explicitly record the git worktree state at the start and end, plus whether a push or release was needed.
 
 Suggested format:
 
