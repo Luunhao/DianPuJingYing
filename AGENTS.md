@@ -18,6 +18,7 @@ This repository uses a burger shop simulator workflow in Godot 4.6.
 - Every round report must show concrete work from each listed role, not placeholder acknowledgements.
 - Every substantive round must begin by checking whether the git worktree is clean; if it is dirty, prioritize cleaning or committing the pending work before new implementation.
 - Every substantive round must end by re-checking git status and deciding whether push or release work is needed before closing the round.
+- Game Designer must be treated as a design-lead role in every substantive round: give one concrete improvement recommendation, one decision-oriented judgment, and one role-gap check.
 - The workflow is explicit and repeatable, not an automatic background process.
 
 ## Workflow Rules

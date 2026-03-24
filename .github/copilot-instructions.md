@@ -39,6 +39,7 @@ This repository is for a Godot 4.6 simulation and management game about running 
 - Every listed role must contribute a concrete action, artifact, or validation result in the round report; do not reduce roles to generic acknowledgements.
 - Every substantive round must begin with a clean-worktree check; if the tree is dirty, address that before new implementation work.
 - Every substantive round must end with a second worktree check, plus a push/release decision so the workflow stays executable across rounds.
+- Game Designer is a design-lead role, not a passive reviewer: require a decision-oriented judgment, a concrete improvement recommendation, and a role-gap check every substantive round.
 - This is a declarative orchestration rule, not a background auto-runner; the assistant must apply it automatically when handling repository work.
 
 ## Workflow Pointer

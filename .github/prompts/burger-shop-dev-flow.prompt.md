@@ -41,7 +41,7 @@ Take one burger shop feature from idea to verified implementation.
 2. Ask OpenSpec Workflow Architect to write the proposal, design, and tasks.
 3. Ask the Simulation Product Manager to confirm scope, loop, and release intent.
 4. Define the smallest shippable slice.
-5. Ask the Game Designer to write the mechanic and balance intent.
+5. Ask the Game Designer to write the mechanic and balance intent, plus one concrete improvement recommendation and any role gap that should be reported to the user.
 6. Ask the Godot Gameplay Scripter to translate that into scenes, scripts, and data.
 7. Ask the UI Designer to make the interaction readable.
 8. Ask the Reality Checker to test the result and report pass or fail.
@@ -62,6 +62,9 @@ Return the result in this structure:
 - Verification result
 - Release and CI notes
 - Workflow review notes
+- Game Designer design judgment
+- Game Designer next design recommendation
+- Game Designer role gaps
 - Git status (start)
 - Git status (end)
 - Push check
@@ -73,6 +76,7 @@ Return the result in this structure:
 Every report must list the completed work for all active roles in this round, even if a role only confirmed or reviewed.
 If a role had no new action, report that it was checked and remained aligned.
 Every round report must explicitly record the git worktree state at the start and end, plus whether a push or release was needed.
+Game Designer must include a design judgment, a concrete next-step recommendation, and a role-gap check in every substantive round.
 
 Suggested format:
 
