@@ -14,6 +14,7 @@ const ORDER_WARNING_THRESHOLD: float = 4.0
 const ORDER_CRITICAL_THRESHOLD: float = 1.0
 const SATISFACTION_MIN: int = 0
 const SATISFACTION_MAX: int = 100
+const SETTLEMENT_HISTORY_LIMIT: int = 3
 
 signal order_changed
 signal money_changed
@@ -26,6 +27,7 @@ signal satisfaction_changed
 @onready var status_label: Label = $MarginContainer/VBoxContainer/StatusLabel
 @onready var order_label: Label = $MarginContainer/VBoxContainer/OrderLabel
 @onready var upgrade_label: Label = $MarginContainer/VBoxContainer/UpgradeLabel
+@onready var settlement_history_label: Label = $MarginContainer/VBoxContainer/SettlementHistoryLabel
 @onready var generate_button: Button = $MarginContainer/VBoxContainer/ButtonRow/GenerateButton
 @onready var prepare_button: Button = $MarginContainer/VBoxContainer/ButtonRow/PrepareButton
 @onready var serve_button: Button = $MarginContainer/VBoxContainer/ButtonRow/ServeButton
@@ -45,6 +47,7 @@ var upgrade_reward_bonus: int = 0
 var upgrade_satisfaction_gain_bonus: int = 0
 var upgrade_timeout_satisfaction_loss_reduction: int = 0
 var upgrade_patience_bonus_seconds: float = 0.0
+var recent_settlement_history: Array[String] = []
 
 
 func _ready() -> void:
@@ -135,6 +138,7 @@ func _on_serve_pressed() -> void:
     var earned_money: int = current_order.reward + current_order.priority_bonus + current_order.pacing_reward_bonus + upgrade_reward_bonus + satisfaction_bonus
     current_money += earned_money
     _adjust_satisfaction(8 + upgrade_satisfaction_gain_bonus)
+    _push_settlement_record(_build_settlement_record(current_order, earned_money, satisfaction_bonus))
     money_changed.emit()
     satisfaction_changed.emit()
     _generate_order("状态：成功出餐，获得 %d 金钱，满意度 %s" % [earned_money, _get_satisfaction_state_label()])
@@ -198,6 +202,17 @@ func _get_satisfaction_state_label() -> String:
     return "低迷"
 
 
+func _build_settlement_record(order: OrderDefinition, earned_money: int, satisfaction_bonus: int) -> String:
+    var extra_reward: int = order.priority_bonus + order.pacing_reward_bonus + upgrade_reward_bonus + satisfaction_bonus
+    return "%s %s｜%s｜基础 %d｜额外 +%d｜总计 %d" % [order.customer_name, order.burger_name, _get_pacing_state_label(order), order.reward, extra_reward, earned_money]
+
+
+func _push_settlement_record(record: String) -> void:
+    recent_settlement_history.insert(0, record)
+    while recent_settlement_history.size() > SETTLEMENT_HISTORY_LIMIT:
+        recent_settlement_history.pop_back()
+
+
 func _get_pacing_state_label(order: OrderDefinition) -> String:
     if order == null:
         return "常规"
@@ -259,6 +274,14 @@ func _refresh_ui() -> void:
         prepare_button.disabled = current_order.prepared
         serve_button.disabled = not current_order.prepared
     status_label.modulate = _get_status_tint()
+
+    if recent_settlement_history.is_empty():
+        settlement_history_label.text = "最近结算：暂无记录"
+    else:
+        var history_lines: Array[String] = []
+        for index in range(recent_settlement_history.size()):
+            history_lines.append("%d. %s" % [index + 1, recent_settlement_history[index]])
+        settlement_history_label.text = "最近结算：\n%s" % "\n".join(history_lines)
 
     var owned_branch_count: int = 0
     var branch_summaries: Array[String] = []

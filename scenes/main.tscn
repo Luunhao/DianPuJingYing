@@ -53,6 +53,11 @@ layout_mode = 2
 autowrap_mode = 2
 text = "升级：无"
 
+[node name="SettlementHistoryLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 2
+text = "最近结算：暂无记录"
+
 [node name="ButtonRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 8
