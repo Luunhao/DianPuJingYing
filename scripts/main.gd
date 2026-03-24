@@ -79,7 +79,8 @@ func _advance_order_timer(delta: float) -> void:
     var expired_customer_name: String = current_order.customer_name
     var timeout_penalty: int = max(12 - upgrade_timeout_satisfaction_loss_reduction, 0)
     _adjust_satisfaction(-timeout_penalty)
-    _generate_order("紧急：%s 超时离开，满意度下降，已自动生成下一单" % expired_customer_name)
+    var pressure_kind: String = _get_pacing_state_label(current_order)
+    _generate_order("紧急：%s 的%s订单超时离开，满意度下降，已自动生成下一单" % [expired_customer_name, pressure_kind])
 
 
 func _generate_order(status_message: String = "状态：收到新订单") -> void:
@@ -89,9 +90,13 @@ func _generate_order(status_message: String = "状态：收到新订单") -> voi
     current_order = order_template.duplicate(true) as OrderDefinition
     current_order.customer_name = "顾客 %d" % current_order_index
     current_order.prepared = false
-    current_order_remaining_patience = max(current_order.patience_seconds + upgrade_patience_bonus_seconds, 1.0)
+    current_order_remaining_patience = max((current_order.patience_seconds * current_order.pacing_patience_multiplier) + upgrade_patience_bonus_seconds, 1.0)
     if current_order.priority_label == "":
         current_order.priority_label = "普通"
+    if current_order.pacing_label == "":
+        current_order.pacing_label = "常规"
+    if status_message == "状态：收到新订单" and current_order.is_peak_order:
+        status_message = "状态：收到高峰订单"
     status_label.text = status_message
     order_changed.emit()
     status_changed.emit()
@@ -127,7 +132,7 @@ func _on_serve_pressed() -> void:
         _refresh_ui()
         return
     var satisfaction_bonus: int = _get_satisfaction_bonus()
-    var earned_money: int = current_order.reward + current_order.priority_bonus + upgrade_reward_bonus + satisfaction_bonus
+    var earned_money: int = current_order.reward + current_order.priority_bonus + current_order.pacing_reward_bonus + upgrade_reward_bonus + satisfaction_bonus
     current_money += earned_money
     _adjust_satisfaction(8 + upgrade_satisfaction_gain_bonus)
     money_changed.emit()
@@ -193,6 +198,20 @@ func _get_satisfaction_state_label() -> String:
     return "低迷"
 
 
+func _get_pacing_state_label(order: OrderDefinition) -> String:
+    if order == null:
+        return "常规"
+    if order.is_peak_order:
+        return "高峰"
+    return "常规"
+
+
+func _format_pacing_multiplier(order: OrderDefinition) -> String:
+    if order == null:
+        return "x1.00"
+    return "x%.2f" % order.pacing_patience_multiplier
+
+
 func _get_order_state_label() -> String:
     if current_order == null:
         return "暂无订单"
@@ -235,7 +254,7 @@ func _refresh_ui() -> void:
         serve_button.disabled = true
         order_label.modulate = Color(1.0, 1.0, 1.0)
     else:
-        order_label.text = "订单：%s 要求 %s，基础收益 %d，优先级 %s（+%d），状态 %s" % [current_order.customer_name, current_order.burger_name, current_order.reward, current_order.priority_label, current_order.priority_bonus, _get_order_state_label()]
+        order_label.text = "订单：%s 要求 %s，基础收益 %d，优先级 %s（+%d），节奏 %s（+%d，%s），状态 %s" % [current_order.customer_name, current_order.burger_name, current_order.reward, current_order.priority_label, current_order.priority_bonus, current_order.pacing_label, current_order.pacing_reward_bonus, _format_pacing_multiplier(current_order), _get_order_state_label()]
         order_label.modulate = _get_order_tint()
         prepare_button.disabled = current_order.prepared
         serve_button.disabled = not current_order.prepared
